@@ -1,2 +1,143 @@
 
-index.html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>টেক শট</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{padding:17px;background:#181818;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#20df87}
+main{padding:15px;padding-bottom:85px}
+.page{display:none}
+.page.active{display:block}
+.video{background:#252525;border-radius:15px;margin:15px 0;padding:15px}
+video{width:100%;max-height:420px;background:#080808;border-radius:12px}
+.actions{display:flex;justify-content:space-around;padding:12px 0}
+button{background:#20df87;color:#111;border:0;padding:11px 17px;border-radius:9px;font-weight:bold}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #555;border-radius:9px;background:#222;color:white}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#191919;padding:12px 3px}
+nav button{background:transparent;color:white;font-size:12px;padding:8px}
+nav button:focus{color:#20df87}
+.chat{background:#252525;padding:14px;border-radius:10px;margin:10px 0}
+h2{color:#20df87}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">▶ টেক শট</div>
+<div>🔔</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<h2>ভিডিও ফিড</h2>
+<p>টেক শটে স্বাগতম!</p>
+<div id="feed">
+<div class="video">
+<p>🎬 টেক শটের প্রথম ভিডিও ফিড</p>
+<p>আমাদের নতুন ভিডিও দেখতে ও আপলোড করতে থাকুন।</p>
+<div class="actions">
+<button onclick="like(this)">❤️ 0</button>
+<button onclick="comment()">💬 Comment</button>
+<button onclick="share()">↗ Share</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="search" class="page">
+<h2>Search</h2>
+<input placeholder="ভিডিও বা ব্যবহারকারী খুঁজুন">
+<button onclick="alert('সার্চ ফিচার পরের ধাপে তৈরি হবে')">Search</button>
+</section>
+
+<section id="upload" class="page">
+<h2>ভিডিও আপলোড</h2>
+<input type="file" id="videoFile" accept="video/*">
+<textarea id="caption" placeholder="ভিডিওর ক্যাপশন লিখুন"></textarea>
+<button onclick="uploadVideo()">ভিডিও পোস্ট করুন</button>
+</section>
+
+<section id="inbox" class="page">
+<h2>Message Inbox</h2>
+<div class="chat">
+<strong>টেক শট চ্যাট</strong>
+<p>এখানে মেসেজ পাঠানো ও দেখা যাবে।</p>
+<input id="message" placeholder="মেসেজ লিখুন">
+<button onclick="sendMessage()">Send</button>
+<div id="messages"></div>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>আমার Profile</h2>
+<p>স্বাগতম টেক শটে!</p>
+<p>আমার ভিডিও ও প্রোফাইল</p>
+</section>
+
+</main>
+
+<nav>
+<button onclick="showPage('home')">🏠<br>Home</button>
+<button onclick="showPage('search')">🔍<br>Search</button>
+<button onclick="showPage('upload')">➕<br>Upload</button>
+<button onclick="showPage('inbox')">💬<br>Inbox</button>
+<button onclick="showPage('profile')">👤<br>Profile</button>
+</nav>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function like(btn){
+let n=Number(btn.dataset.likes||0)+1;
+btn.dataset.likes=n;
+btn.innerText='❤️ '+n;
+}
+function comment(){
+let c=prompt('তোমার কমেন্ট লিখুন');
+if(c) alert('কমেন্ট: '+c);
+}
+function share(){
+if(navigator.share){
+navigator.share({title:'টেক শট',text:'টেক শট দেখুন!'});
+}else{
+alert('টেক শট');
+}
+}
+function uploadVideo(){
+let file=document.getElementById('videoFile').files[0];
+let caption=document.getElementById('caption').value;
+if(!file){alert('আগে একটি ভিডিও নির্বাচন করো');return;}
+let url=URL.createObjectURL(file);
+let box=document.createElement('div');
+box.className='video';
+let v=document.createElement('video');
+v.src=url;v.controls=true;
+let p=document.createElement('p');
+p.textContent=caption;
+let a=document.createElement('div');
+a.className='actions';
+a.innerHTML='<button onclick="like(this)">❤️ 0</button><button onclick="comment()">💬 Comment</button><button onclick="share()">↗ Share</button>';
+box.append(v,p,a);
+document.getElementById('feed').prepend(box);
+showPage('home');
+}
+function sendMessage(){
+let input=document.getElementById('message');
+if(!input.value.trim())return;
+let p=document.createElement('p');
+p.textContent='আপনি: '+input.value;
+document.getElementById('messages').appendChild(p);
+input.value='';
+}
+</script>
+
+</body>
+</html>
